@@ -1,0 +1,6 @@
+﻿GitHub evidence (actual workflow logs; no screenshots fabricated)
+V2 PR: https://github.com/bavuong2005/K5-Track2-DAY26-MaiLeBaVuong-2A202603872-LLMOps-AgentOps-Release-Observability/pull/1
+V2 workflow SUCCESS: https://github.com/bavuong2005/K5-Track2-DAY26-MaiLeBaVuong-2A202603872-LLMOps-AgentOps-Release-Observability/actions/runs/48951713325
+Hotfix PR (not merged): https://github.com/bavuong2005/K5-Track2-DAY26-MaiLeBaVuong-2A202603872-LLMOps-AgentOps-Release-Observability/pull/2
+Hotfix workflow FAILURE: https://github.com/bavuong2005/K5-Track2-DAY26-MaiLeBaVuong-2A202603872-LLMOps-AgentOps-Release-Observability/actions/runs/48951826505
+Both workflows were explicitly dispatched on the corresponding PR branch. GitHub did not attach pull_request checks automatically, so these runs establish branch gate behavior, not required merge protection. PR1 was merged after successful workflow. PR2 remains open.

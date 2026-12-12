@@ -1,0 +1,8 @@
+﻿.venv/Scripts/python.exe : File release/bundles/v2.yaml đã bị sửa sau khi đăng ký: digest sha256:8a8d59c0af631996 khác 
+sha256:efb416880d599965 trong registry. Version là bất biến — hoàn tác thay đổi và tạo bundle mới.
+At line:2 char:215
++ ... cation`n"); .venv/Scripts/python.exe src/run.py eval --label producti ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (File release/bu...tạo bundle mới.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
