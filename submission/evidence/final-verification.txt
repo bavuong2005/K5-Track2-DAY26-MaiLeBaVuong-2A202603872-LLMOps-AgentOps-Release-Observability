@@ -1,1 +1,11 @@
-PASS: 33 eval reports reproduce exactly; traced reports have per-item IDs; personalized hotfix matches generator; original protected files unchanged; final five audit actions complete; production v2; configured credentials absent from tracked/unignored files (public project routing identifiers excluded).
+﻿Final audit after the student supplied the Langfuse screenshots:
+- pytest: 30 passed.
+- Replayed all 33 eval reports in memory: metrics and per-ticket outputs match; trace IDs present on traced items. Verification does not overwrite any report.
+- Personalized v3 hotfix matches make_fault(v2, student_id).
+- Protected source, data, policy, v1 and workflow match original commit 3c5ba11 after normalizing Git CRLF/LF line endings.
+- Registry digests match bundle contents; production points to v2.
+- Last five audit actions: paused, promoted, blocked, override-promoted, rolled-back.
+- All relative file links in the individual report resolve.
+- No configured secret key / Google API key found in tracked or unignored files; .env excluded. Public project routing identifier is not treated as a secret key.
+- Inspected CP2 filter screenshot, CP4 side-by-side comparison, both CP5 Metadata screenshots, and both Actions screenshots.
+Outstanding: Actions runs are workflow_dispatch on PR branches, not attached pull_request checks; LMS submission requires student confirmation.

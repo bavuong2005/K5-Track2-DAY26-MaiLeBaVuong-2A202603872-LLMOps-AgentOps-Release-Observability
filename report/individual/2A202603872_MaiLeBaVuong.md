@@ -30,7 +30,7 @@ V1: `sha256:417e8368e80dc27a`. Digest lấy model, params, prompt, tools có m�
 
 Baseline thật: [cp2-baseline-traced.json](../../submission/reports/cp2-baseline-traced.json), score 0.683333; category 0.90, priority 0.45, escalate 0.70; JSON valid 1.0; tool error 0; p95 1084.5 ms; cost/item $0.000064. Priority yếu nhất vì prompt chỉ liệt kê P1/P2/P3 mà thiếu định nghĩa.
 
-Hai ticket minh họa: T003 (`8753f340b609f2358bf6501393cee368`) và T005 (`b7c3710ef322d625e3841f363de0be21`) đều trả priority P3 và `correct.priority=false`. Trace có version `v1-417e8368`, tool lookup_order và generation triage; các link public ở langfuse-live.md. Ảnh filter Langfuse chưa có; đã xác minh version qua API.
+Hai ticket minh họa: T003 (`8753f340b609f2358bf6501393cee368`) và T005 (`b7c3710ef322d625e3841f363de0be21`) đều trả priority P3 và `correct.priority=false`. Trace có version `v1-417e8368`, tool lookup_order và generation triage; các link public ở langfuse-live.md. [Ảnh lọc version v1](../../submission/evidence/cp2-langfuse-filter-v1.png) thấy điều kiện `version:v1-417e8368` và danh sách kết quả. Tổng khoảng 70 observation trên giao diện gồm nhiều lần chạy v1; mỗi report baseline nộp chính vẫn chỉ có 20 ticket.
 
 Sửa pinned field sau đăng ký sẽ làm digest file khác digest registry và CLI từ chối chạy production, tránh version cũ âm thầm đổi nội dung. Cần tạo bundle mới; thí nghiệm trên production v2 được lưu tại submission/evidence/cp2-immutability.txt; file được khôi phục byte nguyên trạng sau kiểm tra.
 
@@ -61,7 +61,7 @@ Nguồn: [baseline](../../submission/reports/cp2-baseline-traced.json), [v2](../
 
 `rel-20e1849610`: PAUSED với judge-timeout=1, cả baseline và candidate coverage=0, score=null; production vẫn v1. `rel-6a6e4007e1`: PROMOTED khi eval đủ, production v2. Cả hai đã có trace; evidence baseline/candidate/gate nằm trong [audit](../../release/audit_log.jsonl). Các lần replay thêm dòng audit, không sửa lịch sử cũ.
 
-Workflow dispatch trên nhánh v2 đã SUCCESS, nhánh hotfix đã FAILURE; PR không tự gắn check pull_request. Ảnh Actions nhánh v2: [cp4-pr-green.png](../../submission/evidence/cp4-pr-green.png); ảnh hotfix: [cp5-pr-red.png](../../submission/evidence/cp5-pr-red.png). Đây là ảnh workflow run trên nhánh PR, không khẳng định required PR checks đã được bật. PR/CI xem [github-ci.txt](../../submission/evidence/github-ci.txt). Trên cùng T003, v1 trace `8753f340b609f2358bf6501393cee368` so với v2 `e114ea5275655906dd146133c77d4a83`: priority được sửa từ P3 sai sang P1 đúng. T005: v1 `b7c3710ef322d625e3841f363de0be21`, v2 `9239086d5e4eeafb5a7ddd8edb5eebe8`. Link ở langfuse-live.md; chưa chụp ảnh so sánh.
+Workflow dispatch trên nhánh v2 đã SUCCESS, nhánh hotfix đã FAILURE; PR không tự gắn check pull_request. Ảnh Actions nhánh v2: [cp4-pr-green.png](../../submission/evidence/cp4-pr-green.png); ảnh hotfix: [cp5-pr-red.png](../../submission/evidence/cp5-pr-red.png). Đây là ảnh workflow run trên nhánh PR, không khẳng định required PR checks đã được bật. PR/CI xem [github-ci.txt](../../submission/evidence/github-ci.txt). Trên cùng T003, v1 trace `8753f340b609f2358bf6501393cee368` so với v2 `e114ea5275655906dd146133c77d4a83`: priority được sửa từ P3 sai sang P1 đúng. [Ảnh so sánh](../../submission/evidence/cp4-trace-v1-vs-v2.png) hiển thị v2/P1 bên trái và v1/P3 bên phải, cùng input T003. T005: v1 `b7c3710ef322d625e3841f363de0be21`, v2 `9239086d5e4eeafb5a7ddd8edb5eebe8`. Link ở langfuse-live.md.
 
 ## 6. CP5 — Báo cáo sự cố hotfix
 
@@ -75,6 +75,8 @@ Timeline có timestamp UTC chính xác trong [audit_log.jsonl](../../release/aud
 4. 15:40:22 GMT+7, `rel-212990b08a`: ROLLBACK về version 2.
 
 Nguyên nhân: model lớn hơn tăng base latency, ms/token và giá token. Score tăng 0.90 → 0.966667 nhưng p95 tăng 1130.5 → 1971.5 ms (ratio 1.743919 > 1.3); cost/item tăng $0.000080 → $0.001330 (ratio 16.625 > 2). Nguồn: [gate](../../submission/reports/rel-5aea96de65-gate.json) và candidate report cùng release. Hai trace T003/T005 của production regression cuối cùng được dẫn đầy đủ ở mục Latest production regression trong [langfuse-live.md](../../submission/evidence/langfuse-live.md), khớp trace_id trong report. Latency là giá trị mô phỏng trong metadata `latency_ms_simulated`; không dùng thời gian export OTel để thay thế metric mô phỏng của bài.
+
+[Ảnh hotfix T003](../../submission/evidence/cp5-trace-hotfix-1.png) và [ảnh hotfix T005](../../submission/evidence/cp5-trace-hotfix-2.png) hiển thị tab Metadata: model `logix-pro`, version `v3-4d2525d2`, digest `sha256:4d2525d2e7c9660a`, student_id đúng và latency mô phỏng lần lượt 1926.6 / 1971.5 ms. Đây là hai ảnh Metadata được lưu đè dưới tên gốc; cost chính xác đối chiếu qua report và link trace ở langfuse-live.md.
 
 Nếu chỉ có absolute checks hiện tại thì **không bắt được**: JSON valid=1 >=0.95, tool_error=0 <=0.05. Score không tụt; regression nằm ở relative latency và cost.
 
@@ -96,7 +98,7 @@ Python không nằm trong PATH: tìm Python 3.11.9 Windows Store, tạo .venv v�
 
 ## 9. Tự đánh giá
 
-Không tự nhận 100/100: C1 đã có đủ bốn trace public và score; C2–C5 có code, số liệu, trace thật và audit. Đã có ảnh Actions xanh/đỏ; C2/C4/C5 còn thiếu ảnh Langfuse theo checklist (có link trace public thay thế để kiểm tra nội dung). C4/C5 workflow dispatch xác minh kết quả nhánh nhưng chưa có required PR checks tự gắn. C6 chờ xác nhận nộp LMS. Test tổng cộng 30/30 (gồm public, canary và các ca biên evidence/digest/PSI); B1/B2 đã triển khai, chạy và giải thích, mục tiêu bonus 5+5 (test ẩn/điểm cuối do coach xác nhận). Bài học chính: chất lượng cao hơn vẫn có thể không đủ điều kiện phát hành khi latency/cost vượt budget, và override cần audit cùng đường rollback rõ ràng.
+Không tự nhận 100/100: C1 đã có đủ bốn trace public và score; C2–C5 có code, số liệu, trace thật và audit. Đã kiểm tra trực tiếp đủ ảnh Langfuse CP2/CP4/CP5 và ảnh Actions xanh/đỏ. C4/C5 workflow dispatch xác minh kết quả nhánh nhưng chưa có PR checks tự gắn. C6 chờ xác nhận nộp LMS. Test tổng cộng 30/30 (gồm public, canary và các ca biên evidence/digest/PSI); B1/B2 đã triển khai, chạy và giải thích, mục tiêu bonus 5+5 (test ẩn/điểm cuối do coach xác nhận). Bài học chính: chất lượng cao hơn vẫn có thể không đủ điều kiện phát hành khi latency/cost vượt budget, và override cần audit cùng đường rollback rõ ràng.
 
 Kiểm chứng cuối: [final-verification.txt](../../submission/evidence/final-verification.txt) xác nhận 33 report tái tạo khớp, digest đúng, hotfix khớp generator, file gốc không đổi, năm audit cuối đủ trạng thái và production v2. [pytest.txt](../../submission/evidence/pytest.txt) ghi 30 test đạt.
 

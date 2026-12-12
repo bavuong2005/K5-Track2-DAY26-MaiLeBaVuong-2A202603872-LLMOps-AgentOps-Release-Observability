@@ -89,7 +89,7 @@ e114ea5275655906dd146133c77d4a83: public marker confirmed by API; anonymous GET 
 23695842d4ea4c1fb16f78cec141850c: public marker confirmed by API; anonymous GET 200; no authentication redirect
 1070c12da891d3a88ff87ba7b4b99f30: public marker confirmed by API; anonymous GET 200; no authentication redirect
 
-API public flag and anonymous HTTP access verified. Browser rendering could not be verified because Computer Use URL validation blocked access; screenshots remain outstanding.
+API public flag and anonymous HTTP access verified. Automated browser rendering could not be verified because Computer Use URL validation blocked access. The student subsequently provided screenshots for CP2, CP4 and CP5, which were inspected directly; see remaining-captures.md for the verified image contents. CP1 uses the permitted public-link alternative.
 
 ## Latest production regression (report cp5-regression-traced.json)
 
