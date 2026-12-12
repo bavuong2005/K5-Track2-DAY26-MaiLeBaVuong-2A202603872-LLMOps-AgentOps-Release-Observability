@@ -26,7 +26,8 @@ def compute_digest(data: dict) -> str:
     - Định dạng trả về: "sha256:" + 16 ký tự hex đầu tiên của SHA-256, ví dụ "sha256:3f2a9c0d11b4e7aa".
     """
     # TODO CP2: hoàn thành hàm này (gợi ý: chuẩn hóa thành chuỗi JSON rồi băm).
-    raise NotImplementedError("TODO CP2: compute_digest")
+    pinned = {key: data[key] for key in PINNED_FIELDS if key in data}
+    return "sha256:" + _sha(json.dumps(pinned, sort_keys=True, ensure_ascii=False, separators=(",", ":")))[:16]
 
 
 @dataclass
