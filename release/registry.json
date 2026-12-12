@@ -60,6 +60,48 @@
       "to": 2,
       "at": "2026-12-12T08:17:47+00:00",
       "reason": "rollback: Phat hien regression sau override hotfix v3 (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T08:26:21+00:00",
+      "reason": "rel-422d8be1ee: override-promoted (Sales yeu cau phat hanh khan cap hotfix v3; INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T08:26:26+00:00",
+      "reason": "rollback: Regression latency va cost tren trace production (INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 1,
+      "at": "2026-12-12T08:39:01+00:00",
+      "reason": "rollback: Replay CP4 with enabled tracing (LAB-CP4)"
+    },
+    {
+      "label": "production",
+      "from": 1,
+      "to": 2,
+      "at": "2026-12-12T08:39:12+00:00",
+      "reason": "rel-6a6e4007e1: promoted"
+    },
+    {
+      "label": "production",
+      "from": 2,
+      "to": 3,
+      "at": "2026-12-12T08:40:16+00:00",
+      "reason": "rel-f61577e8a1: override-promoted (Sales yeu cau phat hanh khan cap hotfix v3; INC-2601)"
+    },
+    {
+      "label": "production",
+      "from": 3,
+      "to": 2,
+      "at": "2026-12-12T08:40:22+00:00",
+      "reason": "rollback: Regression latency va cost tren trace production (INC-2601)"
     }
   ]
 }

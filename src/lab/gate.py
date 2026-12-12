@@ -66,7 +66,7 @@ def decide(baseline: dict, candidate: dict, policy: dict) -> dict:
             if metrics.get(key) is None:
                 reasons.append(f"{label}: missing {key}")
         for key, threshold in (("n", policy["min_samples"]), ("judge_coverage", policy["min_judge_coverage"])):
-            if metrics.get(key) is not None and metrics[key] < threshold - EPS:
+            if metrics.get(key) is not None and metrics[key] < threshold:
                 reasons.append(f"{label}: {key} below {threshold}")
     for key in ("p95_latency_ms", "cost_per_item_usd"):
         if baseline.get(key) is not None and baseline[key] <= 0:

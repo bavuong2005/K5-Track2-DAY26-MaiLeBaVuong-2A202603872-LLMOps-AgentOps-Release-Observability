@@ -55,6 +55,11 @@ async def run_part1_google_adk(langfuse) -> None:
         model=gemini_model,
         instruction="Always call say_hello to greet the user and return its greeting.",
         tools=[say_hello],
+        generate_content_config=types.GenerateContentConfig(
+            http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(
+                attempts=6, initial_delay=15, max_delay=60, http_status_codes=[429, 503],
+            )),
+        ),
     )
     if not agent.instruction or say_hello not in agent.tools:
         todo_missing("TODO 3")
@@ -110,11 +115,21 @@ async def run_part1_google_adk(langfuse) -> None:
         model=gemini_model,
         instruction="Gather two short facts about the topic. Reply in two bullet points.",
         output_key="research_findings",
+        generate_content_config=types.GenerateContentConfig(
+            http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(
+                attempts=6, initial_delay=15, max_delay=60, http_status_codes=[429, 503],
+            )),
+        ),
     )
     writer = Agent(
         name="writer",
         model=gemini_model,
         instruction="Write a single friendly sentence summarizing: {research_findings}",
+        generate_content_config=types.GenerateContentConfig(
+            http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(
+                attempts=6, initial_delay=15, max_delay=60, http_status_codes=[429, 503],
+            )),
+        ),
     )
     pipeline = Workflow(
         name="research_pipeline",
